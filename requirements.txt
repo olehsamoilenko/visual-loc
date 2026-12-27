@@ -1,0 +1,19 @@
+# Python 3.11 або 3.12. Версії ті самі, на яких виконано ноутбуки.
+numpy==1.26.4
+scipy==1.14.1
+pandas==2.2.3
+python-dateutil<3               # залежність pandas і matplotlib
+jinja2==3.1.6                   # таблиці з оформленням у pandas
+matplotlib==3.9.2
+matplotlib-inline==0.1.7
+pillow==12.0.0
+tifffile==2025.8.28
+opencv-python-headless==4.10.0.84
+torch==2.8.0
+kornia==0.8.0                   # LoFTR
+kornia-rs==0.1.8
+jupyterlab==4.4.6
+ipykernel==6.29.5
+requests==2.32.3                # три останні для scripts/download_datasets.py, з нього matcher_trials.ipynb бере перелік фото
+remotezip==0.12.6
+tqdm==4.66.6

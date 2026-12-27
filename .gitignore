@@ -1,0 +1,15 @@
+# Датасети, їх завантажує scripts/download_datasets.py. Без косої риски в кінці, щоб діяло й на символьне посилання
+/datasets
+
+# PDF статей та їхні тексти
+papers/
+
+# Особисті налаштування
+CLAUDE.local.md
+.claude/settings.local.json
+
+# Середовище й тимчасові файли
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
