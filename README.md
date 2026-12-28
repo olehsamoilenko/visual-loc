@@ -4,12 +4,13 @@
 
 | Файл | Що в ньому |
 |---|---|
-| [notebooks/dataset_samples.ipynb](notebooks/dataset_samples.ipynb) | як виглядають пари в шести датасетах і що записано до кожного фото |
+| [notebooks/dataset_samples.ipynb](notebooks/dataset_samples.ipynb) | як виглядають пари в дев'яти датасетах і що записано до кожного фото |
 | [notebooks/favorable_pairs.ipynb](notebooks/favorable_pairs.ipynb) | скільки в датасетах найлегших пар і які саме |
 | [notebooks/matcher_trials.ipynb](notebooks/matcher_trials.ipynb) | перша проба SIFT і LoFTR на супутнику |
-| [docs/datasets.md](docs/datasets.md) | датасети: плюси, мінуси, помилки, джерела й ліцензії |
-| [docs/matchers.md](docs/matchers.md) | матчери: що вони показали у статтях і чи влізуть на плату |
-| [docs/ideas.md](docs/ideas.md) | що досліджувати далі й хто вже робив схоже |
+| [docs/datasets.md](docs/datasets.md) | усе про датасети: порівняння, плюси й мінуси, посилання, помилки |
+| [docs/matchers.md](docs/matchers.md) | матчери: як влаштовані й чи влізуть на плату |
+| [docs/results.md](docs/results.md) | що ці матчери вже показали на кожному датасеті, одна таблиця з оцінкою кольором |
+| [docs/ideas.md](docs/ideas.md) | чого ще не перевіряли, що досліджувати далі й хто вже робив схоже |
 | [scripts/download_datasets.py](scripts/download_datasets.py) | завантажує датасети |
 | [CLAUDE.md](CLAUDE.md), `.claude/` | правила для Claude Code, з яким ведеться проєкт |
 
@@ -33,12 +34,13 @@ usage: download_datasets.py (--all | --dataset НАЗВА [НАЗВА ...]) (--m
 
 Які датасети:
   --all                        усі
-  --dataset НАЗВА [НАЗВА ...]  лише названі: DenseUAV, VPAIR, UAV-VisLoc, UAV-VisLoc-1, OrthoLoC,
-                               SUES-200, AerialExtreMatch, AnyVisLoc
+  --dataset НАЗВА [НАЗВА ...]  лише названі: VPAIR, VISTALOC, DenseUAV, AerialVL, UAV-VisLoc,
+                               UAV-VisLoc-1, LeavingTheCity, OrthoLoC, SUES-200, AerialExtreMatch,
+                               AnyVisLoc
 
 Що завантажити:
   --metadata                   лише таблиці: координати, висоти, кути, без фото
-  --sample                     таблиці й по 150–200 фото, досить для ноутбуків
+  --sample                     таблиці й до 200 фото з кожного, досить для ноутбуків
   --full                       таблиці й усі фото
 
 Куди:
@@ -48,18 +50,6 @@ usage: download_datasets.py (--all | --dataset НАЗВА [НАЗВА ...]) (--m
 
 ## Датасети
 
-Скільки місця кожен датасет займе на диску:
+Усе про них зібрано в [docs/datasets.md](docs/datasets.md): скільки в кожному фото й гігабайтів, плюси, мінуси, що записано до фото, посилання, ліцензії, помилки.
 
-| Датасет | `--metadata` | `--sample` | `--full` |
-|---|--:|--:|--:|
-| DenseUAV | 1 МБ | 265 МБ | 16,8 ГБ |
-| VPAIR | < 1 МБ | 379 МБ | 20,5 ГБ |
-| UAV-VisLoc | 9 МБ | 421 МБ | 160,5 ГБ |
-| UAV-VisLoc-1, перша версія | 1 МБ | 1,7 ГБ | 24,0 ГБ |
-| AnyVisLoc, місця 01–10 | 4 МБ | 1,0 ГБ | 46,7 ГБ |
-| OrthoLoC, частина xDOP | 19 МБ | 1,1 ГБ | 80,5 ГБ |
-| SUES-200 | таблиць немає | 34 МБ | 5,8 ГБ |
-| AerialExtreMatch | < 1 МБ | 950 МБ | 13,2 ГБ |
-| **Разом** | **35 МБ** | **6,0 ГБ** | **368,2 ГБ** |
-
-Посилання на кожен датасет, його ліцензія, що саме в зразку й чого скрипт не завантажує: [datasets.md](docs/datasets.md#де-взяти-й-скільки-важить).
+Ті, що завантажує скрипт, разом займуть на диску 3,4 ГБ із ключем `--metadata`, 12,2 ГБ із `--sample` і 2,6 ТБ із `--full`. Найбільше займає Leaving the City: без нього вийде 41 МБ, 8,7 ГБ і 531 ГБ.
